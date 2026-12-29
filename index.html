@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Manager</title>
+    <link rel="stylesheet" href="css.css">
+    <script src="js.js" defer></script>
+</head>
+<body>
+
+    <main class="container">
+
+        <header class="header">
+            <div>
+                <span class="subtitle">GERENCIAMENTO</span>
+                <h1>Clientes</h1>
+                <p>Cadastre e gerencie seus clientes.</p>
+            </div>
+
+            <span class="counter" id="clientCount">0 clientes</span>
+        </header>
+
+        <section class="form-section">
+            <h2>Novo cliente</h2>
+
+            <form id="clientForm">
+
+                <div class="input-group">
+                    <label for="name">Nome</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Nome do cliente"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="email@exemplo.com"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="submitBtn">
+                    Cadastrar cliente
+                </button>
+
+            </form>
+        </section>
+
+        <section class="clients-section">
+
+            <div class="section-header">
+                <h2>Clientes cadastrados</h2>
+            </div>
+
+            <div id="clientList" class="client-list">
+                <p class="empty-message">
+                    Carregando clientes...
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
