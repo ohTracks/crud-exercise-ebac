@@ -44,7 +44,6 @@ async function getClients() {
     }
 
     const clients = await response.json();
-    console.log(clients);
 
     renderClients(clients);
 
@@ -59,6 +58,15 @@ function renderClients(clients) {
   clientList.innerHTML = "";
 
   clients.forEach((client) => {
+    const deleteBtn = document.createElement("button");
+
+    deleteBtn.textContent = "Excluir";
+    deleteBtn.classList.add("delete-btn");
+
+    deleteBtn.addEventListener("click", () => {
+      deleteClient(client.id);
+    });
+
     const card = document.createElement("div");
     card.classList.add("client-card");
 
@@ -70,8 +78,26 @@ function renderClients(clients) {
 
     card.appendChild(nameCard);
     card.appendChild(emailCard);
+    card.appendChild(deleteBtn);
 
     clientList.appendChild(card);
   });
   clientCount.textContent = `${clients.length} clientes`;
 }
+
+async function deleteClient(id) {
+    try {
+        const response = await fetch(`${API_URL}/${id}`, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+            throw new Error("Erro ao deletar cliente");
+        }
+    
+        await getClients();
+    } catch (error) {
+        console.error("Erro:", error);
+    }
+}
+getClients();
