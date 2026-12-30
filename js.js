@@ -2,69 +2,76 @@ const API_URL = "https://6b344f0d49844334f9c293f8.mockapi.io/httpv1/clients";
 
 const clientForm = document.getElementById("clientForm");
 const clientList = document.getElementById("clientList");
-const clientCount = document.getElementById("clientCount")
+const clientCount = document.getElementById("clientCount");
 
-getClients()
+// done
+clientForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-// finish this!
-clientForm.addEventListener('submit', (e) => {
-    e.preventDefault()
+  const novoNome = document.getElementById("name").value.trim();
+  const novoEmail = document.getElementById("email").value.trim();
 
-    const novoNome = document.getElementById("name").value
-    const novoEmail = document.getElementById("email").value
+  const client = {
+    name: novoNome,
+    email: novoEmail,
+  };
 
-    const client = {
-        name: novoNome,
-        email: novoEmail
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(client),
+    });
+    if (!response.ok) {
+      throw new Error("Erro ao enviar cliente");
     }
-
-    async (params) => {
-        
-    }
-
-})
+    await getClients();
+    clientForm.reset();
+  } catch (error) {
+    console.error("Erro:", error);
+  }
+});
 
 // done
 async function getClients() {
-    try {
-        const response = await fetch(API_URL);
+  try {
+    const response = await fetch(API_URL);
 
-        if (!response.ok) {
-            throw new Error("Erro ao buscar clientes");
-        }
-
-        const clients = await response.json();
-        console.log(clients);
-
-        renderClients(clients);
-
-        return clients;  
-
-    } catch (error) {
-        console.error("Erro:", error);
+    if (!response.ok) {
+      throw new Error("Erro ao buscar clientes");
     }
+
+    const clients = await response.json();
+    console.log(clients);
+
+    renderClients(clients);
+
+    return clients;
+  } catch (error) {
+    console.error("Erro:", error);
+  }
 }
 
 // done
 function renderClients(clients) {
-    
-    clientList.innerHTML = "";
-    
-    clients.forEach(client => {
-        const card = document.createElement("div");
-        card.classList.add("client-card");
-        
-        const nameCard = document.createElement("p");
-        nameCard.textContent = client.name;
-        
-        const emailCard = document.createElement("p");
-        emailCard.textContent = client.email;
-        
-        card.appendChild(nameCard);
-        card.appendChild(emailCard);
-        
-        clientList.appendChild(card);
-        
-    });
-    clientCount.textContent = `${clients.length} clientes`;
+  clientList.innerHTML = "";
+
+  clients.forEach((client) => {
+    const card = document.createElement("div");
+    card.classList.add("client-card");
+
+    const nameCard = document.createElement("h3");
+    nameCard.textContent = client.name;
+
+    const emailCard = document.createElement("p");
+    emailCard.textContent = client.email;
+
+    card.appendChild(nameCard);
+    card.appendChild(emailCard);
+
+    clientList.appendChild(card);
+  });
+  clientCount.textContent = `${clients.length} clientes`;
 }
