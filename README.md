@@ -11,6 +11,6 @@ Desenvolver uma aplicação web que permite cadastrar, listar e excluir clientes
 - HTML
 - CSS
 - JavaScript
-- CrudCrud Endpoint Service
+- MockAPI service
 
 
