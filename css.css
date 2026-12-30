@@ -188,7 +188,7 @@ button:focus-visible {
         padding: 18px;
     }
 
-    .client-card {
+    .client-info {
         align-items: flex-start;
         flex-wrap: wrap;
     }

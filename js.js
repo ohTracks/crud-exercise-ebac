@@ -57,41 +57,50 @@ async function getClients() {
 function renderClients(clients) {
   clientList.innerHTML = "";
 
-  clients.forEach((client) => {
-    const deleteBtn = document.createElement("button");
+  //if no client, show message
+  if (clients.length === 0) {
+    const message = document.createElement("p");
 
-    deleteBtn.textContent = "Excluir";
-    deleteBtn.classList.add("delete-btn");
+    message.textContent = "Nenhum cliente cadastrado.";
+    message.classList.add("empty-message");
 
-    deleteBtn.addEventListener("click", () => {
-      deleteClient(client.id);
+    clientList.appendChild(message);
+  } else { // else render clients
+    clients.forEach((client) => {
+      const deleteBtn = document.createElement("button");
+
+      deleteBtn.textContent = "Excluir";
+      deleteBtn.classList.add("delete-btn");
+
+      deleteBtn.addEventListener("click", () => {
+        deleteClient(client.id);
+      });
+
+      const card = document.createElement("div");
+      card.classList.add("client-info");
+
+      const nameCard = document.createElement("h3");
+      nameCard.textContent = client.name;
+
+      const emailCard = document.createElement("p");
+      emailCard.textContent = client.email;
+
+      card.appendChild(nameCard);
+      card.appendChild(emailCard);
+      card.appendChild(deleteBtn);
+
+      clientList.appendChild(card);
     });
-
-    const card = document.createElement("div");
-    card.classList.add("client-info");
-
-    const nameCard = document.createElement("h3");
-    nameCard.textContent = client.name;
-
-    const emailCard = document.createElement("p");
-    emailCard.textContent = client.email;
-
-    card.appendChild(nameCard);
-    card.appendChild(emailCard);
-    card.appendChild(deleteBtn);
-
-    clientList.appendChild(card);
-  });
-  if (clients.length > 0) {
-    if (clients.length === 1) {
-        clientCount.textContent = `${clients.length} cliente`;
-    } else {
-        clientCount.textContent = `${clients.length} clientes`;
-    }
-  } else 
-    clientCount.textContent = "Nenhum cliente";
+    if (clients.length > 0) { // if has client 
+      if (clients.length === 1) { // if 1+ client
+        clientCount.textContent = `${clients.length} cliente`; // cliente
+      } else {
+        clientCount.textContent = `${clients.length} clientes`; // clienteS
+      }
+    } else clientCount.textContent = "Nenhum cliente"; // else no client message
+  }
 }
-getClients();
+getClients(); // get and render clients when page loaded
 
 // delete clients, remove from clientsList and api
 async function deleteClient(id) {
