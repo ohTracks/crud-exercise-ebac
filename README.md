@@ -1,4 +1,4 @@
-# crudcrud-ebac
+# crud-exercise-ebac
 
 Repositório para entrega de atividade HTTP no curso Front-End
 
