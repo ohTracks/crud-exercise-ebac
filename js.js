@@ -4,7 +4,7 @@ const clientForm = document.getElementById("clientForm");
 const clientList = document.getElementById("clientList");
 const clientCount = document.getElementById("clientCount");
 
-// done
+// register client
 clientForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -34,7 +34,7 @@ clientForm.addEventListener("submit", async (e) => {
   }
 });
 
-// done
+// fetch GET
 async function getClients() {
   try {
     const response = await fetch(API_URL);
@@ -53,7 +53,7 @@ async function getClients() {
   }
 }
 
-// done
+// show clients in clientList
 function renderClients(clients) {
   clientList.innerHTML = "";
 
@@ -68,7 +68,7 @@ function renderClients(clients) {
     });
 
     const card = document.createElement("div");
-    card.classList.add("client-card");
+    card.classList.add("client-info");
 
     const nameCard = document.createElement("h3");
     nameCard.textContent = client.name;
@@ -82,22 +82,30 @@ function renderClients(clients) {
 
     clientList.appendChild(card);
   });
-  clientCount.textContent = `${clients.length} clientes`;
-}
-
-async function deleteClient(id) {
-    try {
-        const response = await fetch(`${API_URL}/${id}`, {
-            method: "DELETE"
-        });
-
-        if (!response.ok) {
-            throw new Error("Erro ao deletar cliente");
-        }
-    
-        await getClients();
-    } catch (error) {
-        console.error("Erro:", error);
+  if (clients.length > 0) {
+    if (clients.length === 1) {
+        clientCount.textContent = `${clients.length} cliente`;
+    } else {
+        clientCount.textContent = `${clients.length} clientes`;
     }
+  } else 
+    clientCount.textContent = "Nenhum cliente";
 }
 getClients();
+
+// delete clients, remove from clientsList and api
+async function deleteClient(id) {
+  try {
+    const response = await fetch(`${API_URL}/${id}`, {
+      method: "DELETE",
+    });
+
+    if (!response.ok) {
+      throw new Error("Erro ao deletar cliente");
+    }
+
+    await getClients();
+  } catch (error) {
+    console.error("Erro:", error);
+  }
+}
