@@ -10,10 +10,13 @@ body {
     background-color: #f4f5f7;
     color: #20242c;
     min-height: 100vh;
+    display: grid;
+    align-content: center;
     padding: 48px 20px;
 }
 
 .container {
+    width: 100%;
     max-width: 760px;
     margin: 0 auto;
 }
@@ -22,8 +25,8 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 32px;
     gap: 16px;
+    margin-bottom: 32px;
 }
 
 .subtitle {
@@ -54,7 +57,7 @@ body {
 
 .form-section,
 .clients-section {
-    background-color: #ffffff;
+    background-color: #fff;
     border: 1px solid #e5e7eb;
     border-radius: 12px;
     padding: 24px;
@@ -88,12 +91,15 @@ h2 {
     padding: 12px;
     border: 1px solid #dce0e6;
     border-radius: 7px;
+    font-family: inherit;
     font-size: 14px;
     outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .input-group input:focus {
     border-color: #5274c8;
+    box-shadow: 0 0 0 3px rgba(82, 116, 200, 0.12);
 }
 
 button {
@@ -102,6 +108,7 @@ button {
     padding: 12px 16px;
     background-color: #4263b5;
     color: white;
+    font-family: inherit;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
@@ -110,6 +117,11 @@ button {
 
 button:hover {
     background-color: #304e9b;
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(82, 116, 200, 0.35);
+    outline-offset: 2px;
 }
 
 .section-header {
@@ -124,7 +136,7 @@ button:hover {
     gap: 10px;
 }
 
-.client-card {
+.client-info {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -178,5 +190,10 @@ button:hover {
 
     .client-card {
         align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .delete-btn {
+        width: 100%;
     }
 }
